@@ -1,0 +1,10 @@
+# maestro / editor artifacts
+.workflow/
+.maestro/
+*.bak
+.*.bak
+.maestro-handbook.html.*.bak
+
+# OS
+.DS_Store
+Thumbs.db

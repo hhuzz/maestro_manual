@@ -1,0 +1,1124 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Maestro Flow · 终端工作流手册</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== Light (default) — Amber + Graphite ===== */
+:root{
+  --bg:#faf4f5; --panel:#fffbfc; --panel2:#f3e9ec; --hero:#f8eef1;
+  --fg:#3a2b31; --fg-dim:#6e5b63; --muted:#b3a1a8;
+  --accent:#b05675; --accent2:#dd8aa6; --accent3:#863d5c;
+  --cyan:#3f8e93; --blue:#6f7bb8; --green:#6b8e5e; --magenta:#bb4f7a;
+  --orange:#c47e4a; --red:#c0504f; --amber:#c08a4a; --pink:#cf6f90;
+  --border:#efe2e7; --border-strong:#e0cdd5;
+  --code-bg:#fbf2f5; --code-fg:#9a4566;
+  --radius:18px; --radius-sm:11px; --maxw:1520px;
+  --topbar-bg:rgba(255,251,252,.82);
+  --shadow-card:0 1px 2px rgba(58,38,48,.04), 0 8px 18px -12px rgba(58,38,48,.12);
+  --shadow-float:0 10px 32px rgba(58,38,48,.1);
+  --shadow-hover:0 12px 26px -14px rgba(176,86,117,.26), 0 2px 6px rgba(176,86,117,.1);
+  --bevel:inset 0 1px 0 rgba(255,255,255,.85);
+  --s1:#b05675; --s2:#86527e; --s3:#c47e4a; --s4:#6e5b63;
+}
+/* ===== Dark — Graphite + Molten Amber ===== */
+:root[data-theme="dark"]{
+  --bg:#1a1117; --panel:#251922; --panel2:#31222c; --hero:#1e131b;
+  --fg:#f1e7eb; --fg-dim:#c8b1ba; --muted:#8c7480;
+  --accent:#e89bb3; --accent2:#f4bccd; --accent3:#d27592;
+  --cyan:#5ec6c9; --blue:#9aa6ea; --green:#9fc78a; --magenta:#f08ab0;
+  --orange:#f0a868; --red:#ef8a82; --amber:#f0c46a; --pink:#f3a3bf;
+  --border:#3a2832; --border-strong:#4d3743;
+  --code-bg:#150d12; --code-fg:#f4bccd;
+  --topbar-bg:rgba(26,17,23,.86);
+  --shadow-card:0 1px 2px rgba(0,0,0,.32), 0 12px 26px -14px rgba(0,0,0,.62);
+  --shadow-float:0 12px 38px rgba(0,0,0,.46);
+  --shadow-hover:0 14px 30px -14px rgba(232,155,179,.26), 0 2px 8px rgba(0,0,0,.42);
+  --bevel:inset 0 1px 0 rgba(255,255,255,.05);
+  --s1:#f4bccd; --s2:#e89bb3; --s3:#d27592; --s4:#cbbcc4;
+}
+/* ===== palette: 清新青 teal ===== */
+:root[data-palette="teal"]{
+  --bg:#f4f7f6; --panel:#ffffff; --panel2:#eaf0ee; --hero:#eef4f2;
+  --fg:#2a343a; --fg-dim:#5a676d; --muted:#97a4a3;
+  --accent:#2f8f7d; --accent2:#57bda7; --accent3:#1f6f60;
+  --cyan:#0e7c8c; --blue:#2f7fc2; --green:#4d9e5f; --magenta:#cf5d77;
+  --orange:#d4922b; --red:#d25a5a; --amber:#cf9a35; --pink:#cf5d77;
+  --border:#e3eae8; --border-strong:#cfdad7;
+  --code-bg:#f1f6f4; --code-fg:#1f6f60;
+  --topbar-bg:rgba(255,255,255,.82);
+  --shadow-card:0 1px 2px rgba(45,55,58,.04), 0 8px 18px -12px rgba(45,55,58,.1);
+  --shadow-float:0 10px 32px rgba(45,55,58,.09);
+  --shadow-hover:0 12px 26px -14px rgba(47,143,125,.24), 0 2px 6px rgba(47,143,125,.08);
+  --bevel:inset 0 1px 0 rgba(255,255,255,.8);
+  --s1:#2f8f7d; --s2:#2f7fc2; --s3:#4d9e5f; --s4:#64727a;
+}
+:root[data-palette="teal"][data-theme="dark"]{
+  --bg:#0e1614; --panel:#16211e; --panel2:#1e2b27; --hero:#101a17;
+  --fg:#e7efeb; --fg-dim:#a7b6b1; --muted:#6c7c77;
+  --accent:#5ec9b3; --accent2:#8ee3d0; --accent3:#3aab95;
+  --cyan:#43c7d6; --blue:#5aa9e6; --green:#7fd08a; --magenta:#f08aa0;
+  --orange:#f0b167; --red:#ef8a82; --amber:#f0c46a; --pink:#f08aa0;
+  --border:#24332e; --border-strong:#33453f;
+  --code-bg:#0b1310; --code-fg:#8ee3d0;
+  --topbar-bg:rgba(14,22,20,.86);
+  --shadow-card:0 1px 2px rgba(0,0,0,.3), 0 12px 26px -14px rgba(0,0,0,.6);
+  --shadow-float:0 12px 38px rgba(0,0,0,.45);
+  --shadow-hover:0 14px 30px -14px rgba(94,201,179,.24), 0 2px 8px rgba(0,0,0,.4);
+  --bevel:inset 0 1px 0 rgba(255,255,255,.05);
+  --s1:#8ee3d0; --s2:#5aa9e6; --s3:#7fd08a; --s4:#c2cdc9;
+}
+/* ===== palette: 古铜金 brass ===== */
+:root[data-palette="brass"]{
+  --bg:#f3eee5; --panel:#fffdf9; --panel2:#ebe4d6; --hero:#f0eae0;
+  --fg:#211c15; --fg-dim:#5d5346; --muted:#a89d8b;
+  --accent:#9a6a24; --accent2:#caa14b; --accent3:#6e4a16;
+  --cyan:#0f766e; --blue:#15607a; --green:#5b7320; --magenta:#b03a4a;
+  --orange:#b15a1c; --red:#a83232; --amber:#b8842b; --pink:#b03a4a;
+  --border:#e7ded0; --border-strong:#d6cab4;
+  --code-bg:#faf5ec; --code-fg:#8a6018;
+  --topbar-bg:rgba(255,253,249,.82);
+  --shadow-card:0 1px 2px rgba(40,33,22,.05), 0 10px 22px -12px rgba(40,33,22,.16);
+  --shadow-float:0 10px 34px rgba(40,33,22,.1);
+  --shadow-hover:0 14px 30px -12px rgba(122,84,28,.3), 0 2px 6px rgba(122,84,28,.1);
+  --bevel:inset 0 1px 0 rgba(255,255,255,.75);
+  --s1:#9c7126; --s2:#7e5418; --s3:#caa14b; --s4:#4a4036;
+}
+:root[data-palette="brass"][data-theme="dark"]{
+  --bg:#13100a; --panel:#1e1810; --panel2:#291f15; --hero:#1a140d;
+  --fg:#efe7d6; --fg-dim:#bcae97; --muted:#82765f;
+  --accent:#e6c277; --accent2:#f2dba2; --accent3:#cf9f4a;
+  --cyan:#5ed4c4; --blue:#6cc6e6; --green:#bcd87a; --magenta:#ec8a96;
+  --orange:#f0a868; --red:#ef8a82; --amber:#e6c277; --pink:#ec8a96;
+  --border:#332918; --border-strong:#473922;
+  --code-bg:#100c07; --code-fg:#f2dba2;
+  --topbar-bg:rgba(19,16,10,.86);
+  --shadow-card:0 1px 2px rgba(0,0,0,.35), 0 12px 26px -14px rgba(0,0,0,.7);
+  --shadow-float:0 12px 38px rgba(0,0,0,.5);
+  --shadow-hover:0 16px 34px -14px rgba(230,194,119,.26), 0 2px 8px rgba(0,0,0,.45);
+  --bevel:inset 0 1px 0 rgba(255,255,255,.06);
+  --s1:#f2dba2; --s2:#e6c277; --s3:#cf9f4a; --s4:#cbbfa8;
+}
+/* ===== palette: 极光蓝 aurora ===== */
+:root[data-palette="aurora"]{
+  --bg:#f4f6fb; --panel:#ffffff; --panel2:#eef1f8; --hero:#eef2fc;
+  --fg:#1e293b; --fg-dim:#4a5568; --muted:#94a3b8;
+  --accent:#0e7490; --accent2:#38bdf8; --accent3:#4f46e5;
+  --cyan:#0891b2; --blue:#2563eb; --green:#0d9488; --magenta:#7c3aed;
+  --orange:#ea7a0c; --red:#dc2626; --amber:#d97706; --pink:#db2777;
+  --border:#e4e8f0; --border-strong:#d2d9e6;
+  --code-bg:#f3f6fb; --code-fg:#0e7490;
+  --topbar-bg:rgba(255,255,255,.82);
+  --shadow-card:0 1px 2px rgba(30,41,59,.04), 0 8px 18px -12px rgba(30,41,59,.1);
+  --shadow-float:0 10px 32px rgba(30,41,59,.09);
+  --shadow-hover:0 12px 26px -14px rgba(14,116,144,.24), 0 2px 6px rgba(14,116,144,.08);
+  --bevel:inset 0 1px 0 rgba(255,255,255,.85);
+  --s1:#0e7490; --s2:#2563eb; --s3:#4f46e5; --s4:#64748b;
+}
+:root[data-palette="aurora"][data-theme="dark"]{
+  --bg:#0b1120; --panel:#141c2e; --panel2:#1d2740; --hero:#0e1525;
+  --fg:#e2e8f0; --fg-dim:#a3b0c9; --muted:#64748b;
+  --accent:#38bdf8; --accent2:#7dd3fc; --accent3:#818cf8;
+  --cyan:#22d3ee; --blue:#60a5fa; --green:#34d399; --magenta:#a78bfa;
+  --orange:#fb923c; --red:#f87171; --amber:#fbbf24; --pink:#f472b6;
+  --border:#26314a; --border-strong:#33415e;
+  --code-bg:#0a0f1c; --code-fg:#7dd3fc;
+  --topbar-bg:rgba(11,17,32,.86);
+  --shadow-card:0 1px 2px rgba(0,0,0,.35), 0 12px 26px -14px rgba(0,0,0,.65);
+  --shadow-float:0 12px 38px rgba(0,0,0,.5);
+  --shadow-hover:0 14px 30px -14px rgba(56,189,248,.26), 0 2px 8px rgba(0,0,0,.42);
+  --bevel:inset 0 1px 0 rgba(255,255,255,.05);
+  --s1:#38bdf8; --s2:#60a5fa; --s3:#818cf8; --s4:#94a3b8;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg); color:var(--fg);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;
+  font-size:17px; line-height:1.7; letter-spacing:-.005em;
+  -webkit-font-smoothing:antialiased; transition:background .25s,color .25s;
+}
+a{color:inherit;text-decoration:none;}
+body::before{content:'';position:fixed;top:0;left:0;right:0;height:520px;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(820px 380px at 50% -170px, color-mix(in srgb,var(--accent2) 12%,transparent), transparent 72%),
+    radial-gradient(520px 300px at 82% -80px, color-mix(in srgb,var(--accent) 7%,transparent), transparent 74%);}
+
+/* ===== Top bar / tabs ===== */
+.topbar{position:sticky;top:0;z-index:100;background:var(--topbar-bg);backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--border);}
+.topbar-inner{max-width:var(--maxw);margin:0 auto;padding:12px 30px;display:flex;align-items:center;gap:16px;}
+.brand{font-weight:800;font-size:20px;letter-spacing:-.02em;white-space:nowrap;}
+.brand .accent{background:linear-gradient(120deg in oklch,var(--accent),var(--accent2) 50%,var(--accent3));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.tabnav{display:flex;gap:3px;margin-left:auto;flex-wrap:wrap;align-items:center;}
+.tabbtn{position:relative;padding:8px 13px;border-radius:11px;font-size:14.5px;font-weight:500;color:var(--fg-dim);background:none;border:none;cursor:pointer;font-family:inherit;transition:color .15s,background .15s;white-space:nowrap;}
+.tabbtn:hover{background:var(--panel2);color:var(--accent);}
+.tabbtn.on{color:var(--accent);font-weight:600;}
+.tabbtn.on::after{content:'';position:absolute;left:12px;right:12px;bottom:-1px;height:2.5px;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));}
+.gh{padding:8px 13px;border-radius:11px;font-size:14px;border:1px solid var(--border-strong);color:var(--fg);font-weight:600;}
+.gh:hover{border-color:var(--accent);color:var(--accent);}
+.theme-toggle{background:var(--panel2);border:1px solid var(--border-strong);color:var(--fg);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.theme-toggle:hover{border-color:var(--accent);}
+.palette-picker{position:relative;}
+.pp-trigger{width:38px;height:38px;border-radius:50%;border:1px solid var(--border-strong);background:var(--panel2);color:var(--fg);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;transition:all .15s;}
+.pp-trigger:hover{border-color:var(--accent);transform:translateY(-1px);}
+.pp-menu{position:absolute;top:48px;right:0;background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-float);padding:7px;display:none;flex-direction:column;gap:2px;z-index:200;min-width:152px;}
+.pp-menu.open{display:flex;animation:fade .18s ease;}
+.pp-item{display:flex;align-items:center;gap:10px;padding:8px 11px;border-radius:9px;border:none;background:none;cursor:pointer;font-family:inherit;font-size:13.5px;color:var(--fg-dim);transition:background .12s,color .12s;width:100%;text-align:left;}
+.pp-item:hover{background:var(--panel2);}
+.pp-item.on{color:var(--accent);font-weight:600;}
+.pp-dot{width:18px;height:18px;border-radius:50%;flex-shrink:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1);}
+.pp-dot.rose{background:linear-gradient(135deg,#b05675,#dd8aa6);}
+.pp-dot.teal{background:linear-gradient(135deg,#2f8f7d,#57bda7);}
+.pp-dot.brass{background:linear-gradient(135deg,#9a6a24,#caa14b);}
+.pp-dot.aurora{background:linear-gradient(135deg,#0e7490,#38bdf8 55%,#818cf8);}
+
+/* ===== Layout ===== */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:46px 30px 92px;position:relative;z-index:1;}
+.tabpanel{display:none;}
+.tabpanel.active{display:block;animation:fade .28s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+section{margin-bottom:46px;}
+.section-title{font-size:13px;text-transform:uppercase;letter-spacing:.16em;color:var(--accent);margin:0 0 22px;font-weight:700;display:flex;align-items:center;gap:11px;}
+.section-title::before{content:'';width:22px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));}
+h1{font-size:48px;font-weight:800;letter-spacing:-.03em;margin-bottom:16px;line-height:1.14;}
+.grad{background:linear-gradient(110deg in oklch,var(--accent),var(--accent2) 25%,var(--accent3) 45%,var(--accent2) 65%,var(--accent));background-size:220% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 7s linear infinite;}
+@keyframes shimmer{to{background-position:220% center;}}
+h2{font-size:25px;font-weight:700;letter-spacing:-.02em;margin:28px 0 14px;}
+.lead{font-size:17.5px;color:var(--fg-dim);max-width:880px;margin-bottom:8px;}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;letter-spacing:.06em;color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,transparent);border:1px solid color-mix(in srgb,var(--accent) 24%,transparent);padding:6px 15px;border-radius:999px;margin-bottom:20px;}
+
+/* Hero centered */
+#tab-overview .hero{text-align:center;}
+#tab-overview .hero>.lead{margin-left:auto;margin-right:auto;}
+#tab-overview .stats{justify-content:center;}
+
+/* ===== Stats ===== */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,212px));gap:16px;margin:32px auto 36px;justify-content:center;}
+.stat{border-radius:var(--radius);padding:22px 26px;border:1.5px solid color-mix(in srgb,var(--sc) 30%,transparent);background:color-mix(in srgb,var(--sc) 8%,var(--panel));}
+.stat .num{font-size:33px;font-weight:800;letter-spacing:-.03em;color:var(--sc);line-height:1;}
+.stat .lbl{font-size:13.5px;color:var(--fg-dim);margin-top:9px;font-weight:500;}
+.stat.c1{--sc:var(--s1);} .stat.c2{--sc:var(--s2);} .stat.c3{--sc:var(--s3);} .stat.c4{--sc:var(--s4);}
+
+/* ===== Cards ===== */
+.grid{display:grid;gap:18px;}
+.cols-2{grid-template-columns:repeat(2,1fr);}
+.cols-3{grid-template-columns:repeat(3,1fr);}
+.cols-4{grid-template-columns:repeat(4,1fr);}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-card),var(--bevel);transition:transform .18s cubic-bezier(.22,.61,.36,1),box-shadow .18s,border-color .18s;}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover),var(--bevel);border-color:color-mix(in srgb,var(--accent) 38%,var(--border));}
+.card h3{font-size:17px;font-weight:700;margin-bottom:10px;color:var(--accent);letter-spacing:-.01em;}
+.card.green h3{color:var(--green);} .card.magenta h3{color:var(--magenta);} .card.orange h3{color:var(--orange);} .card.blue h3{color:var(--blue);} .card.red h3{color:var(--red);}
+.card p{font-size:15px;color:var(--fg-dim);margin-bottom:6px;}
+
+.cmd{font-family:'JetBrains Mono','SFMono-Regular',Consolas,monospace;font-size:13.5px;background:var(--code-bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:13px 15px;color:var(--code-fg);white-space:pre-wrap;word-break:break-word;margin:10px 0;line-height:1.62;}
+.cmd .c{color:var(--muted);} .cmd .s{color:var(--accent);font-weight:600;} .cmd .o{color:var(--blue);}
+.inline{font-family:'JetBrains Mono',Consolas,monospace;font-size:.85em;background:var(--panel2);padding:2px 8px;border-radius:7px;color:var(--accent);border:1px solid var(--border);}
+
+.howto{font-size:14.5px;color:var(--fg-dim);line-height:1.65;margin-top:13px;padding-top:12px;border-top:1px solid var(--border);}
+.howto b{color:var(--accent);font-weight:600;}
+.note{background:var(--panel2);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:var(--radius-sm);padding:14px 18px;font-size:15px;color:var(--fg-dim);margin:14px 0;}
+.note.red{border-left-color:var(--red);} .note.magenta{border-left-color:var(--magenta);} .note.green{border-left-color:var(--green);}
+.note b{color:var(--fg);}
+.note code{font-family:'JetBrains Mono',Consolas,monospace;font-size:.85em;background:var(--code-bg);padding:1px 7px;border-radius:6px;color:var(--accent);border:1px solid var(--border);}
+
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px;}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:top;}
+th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.07em;}
+td{color:var(--fg-dim);} td .inline{white-space:nowrap;}
+
+.steps{counter-reset:step;margin-top:6px;}
+.step{position:relative;padding-left:46px;margin-bottom:18px;}
+.step::before{counter-increment:step;content:counter(step);position:absolute;left:0;top:0;width:30px;height:30px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;box-shadow:0 4px 12px color-mix(in srgb,var(--accent) 35%,transparent);}
+.step h4{font-size:16px;margin-bottom:4px;font-weight:600;} .step p{font-size:14.5px;color:var(--fg-dim);}
+
+.pill{display:inline-block;padding:3px 10px;border-radius:7px;font-size:12.5px;font-weight:600;margin:2px 4px 2px 0;}
+.pill.cyan{background:color-mix(in srgb,var(--cyan) 15%,transparent);color:var(--cyan);}
+.pill.green{background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green);}
+.pill.amber{background:color-mix(in srgb,var(--accent) 15%,transparent);color:var(--accent);}
+.badge{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;margin-right:5px;}
+.badge.slash{background:color-mix(in srgb,var(--accent) 15%,transparent);color:var(--accent);}
+.badge.cli{background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green);}
+
+/* ===== Command catalog ===== */
+.cat{display:flex;align-items:baseline;gap:10px;font-size:19px;font-weight:700;margin:34px 0 15px;letter-spacing:-.01em;}
+.cat:first-of-type{margin-top:4px;}
+.cat .n{font-size:14px;color:var(--muted);font-weight:500;}
+.cmd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:13px;}
+.ci{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:13px 15px;box-shadow:var(--shadow-card),var(--bevel);transition:transform .16s cubic-bezier(.22,.61,.36,1),box-shadow .16s,border-color .16s;}
+.ci:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover),var(--bevel);border-color:color-mix(in srgb,var(--accent) 38%,var(--border));}
+.ci .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.ci .nm{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:13.5px;color:var(--fg);}
+.ci .d{font-size:13.5px;color:var(--fg-dim);margin-top:7px;line-height:1.5;}
+.b{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;padding:2px 6px;border-radius:5px;letter-spacing:.02em;}
+.b.sl{background:color-mix(in srgb,var(--accent) 15%,transparent);color:var(--accent);}
+.b.cl{background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green);}
+.b.sk{background:color-mix(in srgb,var(--magenta) 15%,transparent);color:var(--magenta);}
+.b.new{background:color-mix(in srgb,var(--blue) 16%,transparent);color:var(--blue);}
+.cmd-toolbar{background:var(--bg);padding:2px 0 14px;margin:2px 0 16px;border-bottom:1px solid var(--border);}
+.tb-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;}
+.typechips{display:flex;gap:6px;flex-wrap:wrap;}
+.chip{padding:8px 13px;border-radius:10px;font-size:13.5px;font-weight:600;border:1px solid var(--border-strong);background:var(--panel);color:var(--fg-dim);cursor:pointer;font-family:inherit;transition:all .14s;white-space:nowrap;}
+.chip:hover{border-color:var(--accent);color:var(--accent);}
+.chip.on{background:color-mix(in srgb,var(--accent) 14%,transparent);border-color:color-mix(in srgb,var(--accent) 40%,transparent);color:var(--accent);}
+.cmd-toolbar input{flex:1;min-width:200px;font-family:inherit;font-size:15px;padding:11px 15px;border-radius:11px;border:1px solid var(--border-strong);background:var(--panel);color:var(--fg);outline:none;box-shadow:var(--shadow-card);transition:border-color .15s,box-shadow .15s;}
+.cmd-toolbar input::placeholder{color:var(--muted);}
+.cmd-toolbar input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 14%,transparent);}
+.cmd-toolbar .cnt{font-size:13px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;min-width:48px;text-align:right;}
+.catpills{display:flex;flex-wrap:wrap;gap:8px;padding:13px 0 2px;}
+.catpill{padding:8px 15px;border-radius:999px;font-size:14px;font-weight:500;border:1px solid var(--border);background:var(--panel2);color:var(--fg-dim);cursor:pointer;white-space:nowrap;transition:all .14s;}
+.catpill:hover{color:var(--accent);border-color:var(--accent);}
+.catpill.on{background:color-mix(in srgb,var(--accent) 15%,transparent);border-color:color-mix(in srgb,var(--accent) 45%,transparent);color:var(--accent);font-weight:600;}
+.cat.hide,.cmd-grid.hide,.ci.hide{display:none;}
+.no-result{display:none;padding:36px;text-align:center;color:var(--muted);font-size:15px;border:1px dashed var(--border-strong);border-radius:14px;}
+.no-result.show{display:block;}
+
+footer{border-top:1px solid var(--border);margin-top:50px;padding:28px 30px;text-align:center;color:var(--muted);font-size:14px;line-height:1.9;position:relative;z-index:1;}
+footer a{color:var(--accent);font-weight:600;}
+
+/* ===== premium polish ===== */
+::selection{background:color-mix(in srgb,var(--accent) 26%,transparent);}
+html{scrollbar-color:var(--border-strong) transparent;}
+::-webkit-scrollbar{width:12px;height:12px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:8px;border:3px solid var(--bg);}
+::-webkit-scrollbar-thumb:hover{background:var(--muted);}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:7px;}
+h1,h2,.card h3,.cat{text-wrap:balance;}
+body::after{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.02;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+:root[data-theme="dark"] body::after{opacity:.055;mix-blend-mode:soft-light;}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s cubic-bezier(.22,.61,.36,1),transform .6s cubic-bezier(.22,.61,.36,1);}
+.reveal.in{opacity:1;transform:none;}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important;}.grad{animation:none!important;}}
+
+/* ===== interactive: copy / expand / hero glow ===== */
+.cmd{position:relative;}
+.copy-btn{position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;gap:4px;font-family:'Inter',sans-serif;font-size:11.5px;font-weight:600;color:var(--fg-dim);background:var(--panel);border:1px solid var(--border-strong);border-radius:8px;padding:3px 9px;cursor:pointer;opacity:0;transition:opacity .15s,color .15s,border-color .15s;}
+.cmd:hover .copy-btn{opacity:.95;}
+.copy-btn:hover{color:var(--accent);border-color:var(--accent);}
+.copy-btn.done{color:var(--green);border-color:color-mix(in srgb,var(--green) 50%,transparent);opacity:1;}
+.ci .top{flex-wrap:nowrap;}
+.ci-copy{margin-left:auto;flex-shrink:0;font-family:'Inter',sans-serif;font-size:11px;font-weight:600;color:var(--muted);background:var(--panel2);border:1px solid var(--border);border-radius:7px;padding:3px 9px;cursor:pointer;transition:all .14s;}
+.ci-copy:hover{color:var(--accent);border-color:var(--accent);}
+.ci-copy.done{color:var(--green);border-color:color-mix(in srgb,var(--green) 45%,transparent);}
+#tab-overview .hero{position:relative;}
+#tab-overview .hero>*:not(.hero-glow){position:relative;z-index:1;}
+.hero-glow{position:absolute;inset:-30px;z-index:0;pointer-events:none;opacity:0;transition:opacity .45s ease;border-radius:32px;
+  background:radial-gradient(320px circle at var(--mx,50%) var(--my,40%), color-mix(in srgb,var(--accent2) 22%,transparent), transparent 60%);}
+@media(hover:hover) and (pointer:fine){#tab-overview .hero:hover .hero-glow{opacity:1;}}
+
+@media(max-width:980px){.cols-3,.cols-4{grid-template-columns:repeat(2,1fr);}.stats{grid-template-columns:repeat(4,1fr);}}
+@media(max-width:760px){.cols-2,.cols-3,.cols-4,.stats{grid-template-columns:1fr;}.cmd-grid{grid-template-columns:1fr;}h1{font-size:32px;}
+  .topbar-inner{padding:10px 14px;gap:10px;}
+  .tabnav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;}
+  .tabnav::-webkit-scrollbar{display:none;}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">Maestro <span class="accent">Flow</span></div>
+    <nav class="tabnav">
+      <button class="tabbtn" data-tab="overview">概览</button>
+      <button class="tabbtn" data-tab="start">上手</button>
+      <button class="tabbtn" data-tab="popular">常用</button>
+      <button class="tabbtn" data-tab="commands">命令</button>
+      <button class="tabbtn" data-tab="workflows">工作流</button>
+      <button class="tabbtn" data-tab="examples">案例</button>
+      <button class="tabbtn" data-tab="tips">经验</button>
+      <button class="tabbtn" data-tab="advanced">进阶</button>
+      <button class="tabbtn" data-tab="config">配置 · FAQ</button>
+      <a href="https://github.com/catlog22/maestro-flow" class="gh" target="_blank" rel="noopener">GitHub ↗</a>
+      <div class="palette-picker">
+        <button id="ppTrigger" class="pp-trigger" title="配色方案" aria-label="配色方案">🎨</button>
+        <div id="ppMenu" class="pp-menu">
+          <button class="pp-item" data-pal="rose"><span class="pp-dot rose"></span>灰玫瑰</button>
+          <button class="pp-item" data-pal="teal"><span class="pp-dot teal"></span>清新青</button>
+          <button class="pp-item" data-pal="brass"><span class="pp-dot brass"></span>古铜金</button>
+          <button class="pp-item" data-pal="aurora"><span class="pp-dot aurora"></span>极光蓝</button>
+        </div>
+      </div>
+      <button id="themeToggle" class="theme-toggle" title="切换亮/暗主题" aria-label="切换主题"><span id="themeIcon">🌙</span></button>
+    </nav>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- ============ TAB: 概览 ============ -->
+<div class="tabpanel" id="tab-overview">
+  <section class="hero">
+    <div class="eyebrow">⌘ 终端工作流 · 知识驱动 · 多 CLI 协作</div>
+    <h1><span class="grad">Maestro Flow</span><br>终端工作流手册</h1>
+    <p class="lead">一套围绕 <span class="inline">maestro</span> 的开发工作流编排系统：把「想法 → 规格 → 计划 → 执行 → 验证」拆成明确步骤，知识驱动、多 CLI 协作、状态可追溯。</p>
+    <p class="lead" style="margin-top:6px;">给「会用终端、第一次接触 Maestro」的你——跟着 Tab 逐个看：先<b>概览</b>建立心智，再去<b>命令</b>查全量清单，照<b>工作流/案例</b>实操。</p>
+    <div class="stats">
+      <div class="stat c1"><div class="num">64</div><div class="lbl">Slash 命令</div></div>
+      <div class="stat c2"><div class="num">45</div><div class="lbl">技能 Skill</div></div>
+      <div class="stat c3"><div class="num">30+</div><div class="lbl">终端 CLI 子命令</div></div>
+      <div class="stat c4"><div class="num">v0.5.37</div><div class="lbl">当前版本</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">四个核心理念</div>
+    <div class="grid cols-4">
+      <div class="card"><h3>🧩 结构化工作流</h3><p>把开发拆成想法、规格、计划、执行、验证等明确步骤，每步有产出物（ANL / PLAN / 报告）。</p></div>
+      <div class="card green"><h3>🔍 知识驱动</h3><p>每个任务前先检索已有知识（spec / knowhow / 代码图谱），避免重复踩坑。</p></div>
+      <div class="card magenta"><h3>🤝 多 CLI 协作</h3><p>把活儿委派给最合适的工具：Claude / Gemini / Codex / Qwen，并行交叉验证。</p></div>
+      <div class="card orange"><h3>📌 状态可追溯</h3><p>每个里程碑、每次执行都落在 <span class="inline">.workflow/</span>，断点可续。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">最重要：两类入口别混用</div>
+    <div class="note magenta">
+      <span class="badge slash">/ maestro-</span> <b>Claude Code Slash 命令</b>：brainstorm、analyze、plan、execute、ralph、quality、team 等<b>工作流编排</b>，在 Claude Code 对话框里以 <code>/</code> 开头输入。<br>
+      <span class="badge cli">$ maestro</span> <b>终端 CLI</b>：search / kg / spec / delegate / explore / install / view 等<b>基础设施</b>，在普通终端里敲。<br>
+      本手册「命令」Tab 每张卡左上角的徽章标明了它属于哪一类。
+    </div>
+    <div class="card" style="margin-top:4px;">
+      <h3>生命周期主线（Ralph 引擎自动编排）</h3>
+      <div class="cmd"><span class="c">brainstorm → blueprint(可选) → init → analyze(宏观) → roadmap(可选)</span>
+<span class="c">         → analyze(微观) → plan → execute → ◆verify</span>
+<span class="c">         → review → test → milestone-audit → milestone-complete → 下一里程碑</span></div>
+      <p>每个 <span class="inline">◆</span> 是决策点：Ralph 评估实际结果，必要时动态插入 <span class="inline">debug → fix → retry</span> 循环。三种质量档：<span class="pill amber">quick</span><span class="pill amber">standard</span><span class="pill amber">full</span>。</p>
+    </div>
+  </section>
+</div>
+
+<!-- ============ TAB: 上手 ============ -->
+<div class="tabpanel" id="tab-start">
+  <section>
+    <div class="section-title">安装与初始化</div>
+    <div class="grid cols-3">
+      <div class="card">
+        <h3>1 · 安装</h3>
+        <div class="cmd">npm install -g maestro-flow
+maestro install   <span class="c"># 交互式选装资产</span></div>
+        <p>前置：Node ≥ 18、Claude Code CLI（可选 Codex / Gemini）。验证：</p>
+        <div class="cmd">maestro --version       <span class="c"># 0.5.37</span>
+maestro update --check  <span class="c"># 查新版</span></div>
+        <p><span class="inline">maestro install</span> 把 slash 命令/技能/hooks 装进 <span class="inline">.claude/</span>，<b>装完重启 Claude Code</b>。</p>
+      </div>
+      <div class="card">
+        <h3>2 · 配置 CLI 工具</h3>
+        <p>编辑 <span class="inline">~/.maestro/cli-tools.json</span>：</p>
+        <div class="cmd">{
+  "tools": {
+    "claude": { "enabled": true },
+    "codex":  { "enabled": true }
+  }
+}</div>
+        <p>或 <span class="inline">maestro config</span> 交互配置。</p>
+      </div>
+      <div class="card">
+        <h3>3 · 初始化项目</h3>
+        <p>项目目录下、在 Claude Code 里：</p>
+        <div class="cmd"><span class="s">/maestro-init</span></div>
+        <p>创建 <span class="inline">.workflow/</span>（状态 / 知识库 / 会话）。多项目共享知识：<span class="inline">maestro workspace link</span>。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">第一个任务 · 5 分钟跑通</div>
+    <div class="grid cols-2">
+      <div class="card green">
+        <h3>最简单：交给 Ralph</h3>
+        <div class="cmd"><span class="s">/maestro-ralph</span> "给项目加一个健康检查接口"</div>
+        <p><span class="inline">/maestro-ralph</span> 是主入口：自动判断生命周期位置并逐步推进，关键节点停下确认。无人值守：</p>
+        <div class="cmd"><span class="s">/maestro-ralph</span> -y "加健康检查接口"  <span class="c"># 全自动</span></div>
+        <p>或用 <span class="inline">/maestro "意图"</span> 让它按项目状态自动选命令链。</p>
+      </div>
+      <div class="card">
+        <h3>推荐：分步可控</h3>
+        <div class="steps">
+          <div class="step"><h4>分析需求</h4><p><span class="inline">/maestro-analyze "加健康检查接口"</span> → 产出 <span class="inline">ANL-xxx</span></p></div>
+          <div class="step"><h4>制定计划</h4><p><span class="inline">/maestro-plan</span> → 接上一步，产出 <span class="inline">PLAN-xxx</span></p></div>
+          <div class="step"><h4>执行</h4><p><span class="inline">/maestro-execute</span> → 代码变更（执行后 Ralph 自动 verify）</p></div>
+          <div class="step"><h4>验收</h4><p><span class="inline">/quality-test</span> 或 <span class="inline">/quality-review</span> → 验收报告</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="note">注意：<b>没有 <span class="inline">/maestro-verify</span> 这个独立命令</b>。verify 是 Ralph 链里的自动决策步骤；要手动验收/审查，用质量管线的 <span class="inline">/quality-test</span> / <span class="inline">/quality-review</span>。</div>
+  </section>
+</div>
+
+<!-- ============ TAB: 常用 ============ -->
+<div class="tabpanel" id="tab-popular">
+  <section>
+    <div class="section-title">最常用 · 新手先记这一打</div>
+    <p class="lead" style="margin-bottom:18px;">130+ 命令记不住？先掌握这十二个，覆盖 90% 日常。其余去「命令」Tab 搜。</p>
+    <div class="grid cols-3">
+      <div class="card"><h3>🧭 /maestro</h3><p>不知道用啥就用它——描述意图，自动选命令链。</p><div class="cmd"><span class="s">/maestro</span> "加个登录页"</div></div>
+      <div class="card orange"><h3>⚡ /maestro-ralph</h3><p>主入口闭环引擎，自动跑完整生命周期。</p><div class="cmd"><span class="s">/maestro-ralph</span> "实现 OAuth"</div></div>
+      <div class="card"><h3>🩹 /maestro-quick</h3><p>一行说清的小修复，一步到位。</p><div class="cmd"><span class="s">/maestro-quick</span> "修登录报错"</div></div>
+      <div class="card"><h3>① /maestro-analyze</h3><p>分析需求/代码，闭环第一步。</p><div class="cmd"><span class="s">/maestro-analyze</span> "需求"</div></div>
+      <div class="card"><h3>② /maestro-plan</h3><p>基于分析出执行计划。</p><div class="cmd"><span class="s">/maestro-plan</span></div></div>
+      <div class="card"><h3>③ /maestro-execute</h3><p>执行计划写代码。</p><div class="cmd"><span class="s">/maestro-execute</span></div></div>
+      <div class="card green"><h3>✅ /quality-test</h3><p>验收测试（execute 后手动兜底）。</p><div class="cmd"><span class="s">/quality-test</span></div></div>
+      <div class="card green"><h3>👀 /quality-review</h3><p>多维代码审查。</p><div class="cmd"><span class="s">/quality-review</span></div></div>
+      <div class="card"><h3>📊 /manage-status</h3><p>看进度和下一步建议。</p><div class="cmd"><span class="s">/manage-status</span></div></div>
+      <div class="card blue"><h3>🔍 maestro search</h3><p>动手前先检索已有知识（终端）。</p><div class="cmd">maestro search "auth"</div></div>
+      <div class="card blue"><h3>🤝 maestro delegate</h3><p>把活委派给别的 CLI（终端）。</p><div class="cmd">maestro delegate "分析X" --to codex</div></div>
+      <div class="card blue"><h3>🧭 maestro explore</h3><p>秒级代码定位（终端）。</p><div class="cmd">maestro explore "X 在哪实现"</div></div>
+    </div>
+    <div class="note">想看全部 130+ 命令？去 <b>命令</b> Tab，那里能搜索 + 按类型(slash/CLI/技能) / 分类筛选。</div>
+  </section>
+</div>
+
+<!-- ============ TAB: 命令 ============ -->
+<div class="tabpanel" id="tab-commands">
+  <section>
+    <div class="section-title">全量命令目录</div>
+    <p class="lead">共 <b>64 个 slash 命令 + 45 个技能 + 30+ 个 CLI 子命令</b>，按用途分类。徽章：<span class="b sl">/ slash</span> 在 Claude Code 里输入 · <span class="b cl">$ cli</span> 终端命令 · <span class="b sk">※ skill</span> 技能。</p>
+
+    <div class="cmd-toolbar">
+      <div class="tb-row">
+        <div class="typechips">
+          <button class="chip on" data-type="all">全部</button>
+          <button class="chip" data-type="sl">/ slash</button>
+          <button class="chip" data-type="cl">$ CLI</button>
+          <button class="chip" data-type="sk">※ 技能</button>
+        </div>
+        <input id="cmdFilter" type="search" placeholder="🔍  搜索命令名或描述——例如 analyze、调试、spec…" autocomplete="off" spellcheck="false">
+        <span id="cmdCount" class="cnt"></span>
+      </div>
+      <div class="catpills" id="catPills"></div>
+    </div>
+    <div id="cmdNoResult" class="no-result">没有匹配的命令，换个关键词或清空筛选试试。</div>
+
+    <div class="cat">🚀 入口 &amp; 自动编排 <span class="n">7</span></div>
+    <div class="cmd-grid">
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/maestro</span></div><div class="d">意图路由——描述想做什么，自动匹配 40+ 种命令链中最合适的一条并执行。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/maestro-ralph</span></div><div class="d">主入口。11 态自适应引擎：读状态、推断生命周期、拼带质量门的命令链，决策点动态插入 debug→fix。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/maestro-ralph-execute</span></div><div class="d">执行 ralph 会话里的下一个待办步骤（Ralph 决策，它负责落地）。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/maestro-quick</span></div><div class="d">快速任务，跳过可选 agent；内部串 analyze→plan→execute，一行说清的小改用它。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/maestro-next</span></div><div class="d">单命令推荐——从候选池里挑最合适的下一个命令并直接执行。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/maestro-init</span></div><div class="d">项目初始化，自动检测状态，创建 .workflow/ 目录结构。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/maestro-update</span></div><div class="d">检测版本、预览变更、应用工作流升级。</div></div>
+    </div>
+
+    <div class="cat">🔄 规划闭环 &amp; 编排 <span class="n">4</span></div>
+    <div class="cmd-grid">
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/maestro-analyze</span></div><div class="d">多维分析需求或代码。双模式：宏观摸底 / 微观细分；<span class="inline">--gaps</span> 缺口分析，产出 ANL-xxx。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/maestro-plan</span></div><div class="d">创建/修订/验证执行计划，接分析结果，产出 PLAN-xxx。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/maestro-execute</span></div><div class="d">执行已确认的计划，产出代码变更。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/maestro-roadmap</span></div><div class="d">从需求生成带里程碑/阶段结构的路线图，供后续逐阶段 analyze→plan。</div></div>
+    </div>
+
+    <div class="cat">💡 构思 &amp; 规格 <span class="n">5</span></div>
+    <div class="cmd-grid">
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/maestro-brainstorm</span></div><div class="d">探索想法、评估方案，多视角发散，产出点子供决策。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/maestro-blueprint</span></div><div class="d">6 阶段文档链生成正式规格包：Product Brief、PRD、架构、Epics。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/maestro-grill</span></div><div class="d">把计划/想法/需求拿去和代码库现实「对峙拷问」，brainstorm 前先压力测试。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/maestro-collab</span></div><div class="d">需要多 CLI 交叉验证、多视角分析一个问题时用。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/maestro-companion</span></div><div class="d">知识陪伴——加载上下文、记录陪伴文档、捕获洞见、路由到技能。</div></div>
+    </div>
+
+    <div class="cat">♾️ Odyssey 长循环 <span class="n">5</span></div>
+    <div class="cmd-grid">
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/odyssey-debug</span></div><div class="d">长跑调试循环：考古→诊断→修复→确认→泛化，直到根因消除。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/odyssey-planex</span></div><div class="d">需求驱动迭代：plan→execute→严格 verify→fix 循环，跑到验收达标。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/odyssey-improve</span></div><div class="d">代码改进长循环：多维审计→深度诊断→定向修复→验证。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/odyssey-review-test-fix</span></div><div class="d">深审+修：考古→探索→多维审查→定向修复→泛化。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/odyssey-ui</span></div><div class="d">UI 优化长循环：视觉巡检→多维审计→发散探索→修复。</div></div>
+    </div>
+
+    <div class="cat">✅ 质量 &amp; 测试 <span class="n">8</span></div>
+    <div class="cmd-grid">
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/quality-review</span></div><div class="d">执行后评估代码质量：正确性、安全、性能、架构多维度。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/quality-test</span></div><div class="d">用户验收测试：交互式验证 + 缺口闭合。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/quality-auto-test</span></div><div class="d">自动扩充测试覆盖，或迭代收敛已有测试。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/quality-refactor</span></div><div class="d">系统识别技术债并安全削减。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/quality-debug</span></div><div class="d">bug/测试失败/异常行为的系统化根因调查。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/quality-sync</span></div><div class="d">顺着 git diff 影响面同步代码库文档。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/quality-retrospective</span></div><div class="d">阶段完成后复盘：提炼经验、模式、改进点。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/security-audit</span></div><div class="d">OWASP Top 10 + STRIDE 威胁建模 + 供应链分析。</div></div>
+    </div>
+
+    <div class="cat">🐛 Issue 闭环 <span class="n">2</span></div>
+    <div class="cmd-grid">
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/manage-issue-discover</span></div><div class="d">多视角分析发现潜在问题（bug/UX/测试/质量/安全/性能…）。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/manage-issue</span></div><div class="d">创建、查询、更新、关闭、关联 issue。</div></div>
+    </div>
+
+    <div class="cat">🧠 知识 · 规格 · 记忆 <span class="n">16</span></div>
+    <div class="cmd-grid">
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/spec-add</span></div><div class="d">按类别添加规格条目并打角色标签（arch/coding/debug/test/review/learning）。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/spec-load</span></div><div class="d">按当前上下文加载相关规格与经验。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/spec-remove</span></div><div class="d">按 ID 移除规格条目。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/spec-setup</span></div><div class="d">从项目结构初始化规格系统（种子文档）。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/manage-knowhow</span></div><div class="d">管理 knowhow 条目（工作流与系统级）。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/manage-knowhow-capture</span></div><div class="d">把可复用知识固化为模板/配方/技巧。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/manage-knowledge-audit</span></div><div class="d">审查并修剪 spec / knowhow / artifact 知识库。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/manage-harvest</span></div><div class="d">从产物里萃取知识，沉淀进 wiki / spec / issues。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/manage-wiki</span></div><div class="d">管理 wiki 图谱：健康检查、清理、搜索、统计。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/manage-codebase-rebuild</span></div><div class="d">从零重建全部代码库文档。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/manage-kg-extractors</span></div><div class="d">分析代码模式，生成自定义符号抽取器配置。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/domain-add</span></div><div class="d">把领域术语登记进项目术语表。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/learn-decompose</span></div><div class="d">从代码提炼设计模式，沉淀进 spec 和 wiki。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/learn-follow</span></div><div class="d">引导式阅读代码/wiki，提炼模式。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/learn-investigate</span></div><div class="d">假设检验 + 证据记录式调查问题。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/learn-second-opinion</span></div><div class="d">换个视角——审查、质疑、咨询第二意见。</div></div>
+    </div>
+
+    <div class="cat">📌 里程碑 &amp; 并行 <span class="n">6</span></div>
+    <div class="cmd-grid">
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/manage-status</span></div><div class="d">项目仪表盘：进度 + 下一步建议。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/maestro-milestone-audit</span></div><div class="d">审计当前里程碑的跨阶段集成缺口。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/maestro-milestone-complete</span></div><div class="d">归档已完成里程碑，准备下一个。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/maestro-milestone-release</span></div><div class="d">升版本号、生成 changelog、打 tag 发布。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/maestro-fork</span></div><div class="d">为里程碑创建/同步独立工作树，并行开发。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/maestro-merge</span></div><div class="d">把里程碑工作树分支合并回主线。</div></div>
+    </div>
+
+    <div class="cat">🎨 UI &amp; 设计 <span class="n">2 + 技能</span></div>
+    <div class="cmd-grid">
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/maestro-impeccable</span></div><div class="d">设计/审计/打磨/改进前端 UI——网站、仪表盘、落地页、组件。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/maestro-ui-codify</span></div><div class="d">从代码提取设计系统，生成参考包并沉淀为知识资产。</div></div>
+      <div class="ci"><div class="top"><span class="b sk">※</span><span class="nm">team-uidesign / team-ui-polish</span></div><div class="d">UI 设计/精修团队（见「Team 协作」分类）。</div></div>
+    </div>
+
+    <div class="cat">🛠️ 工作流工具 &amp; 元能力 <span class="n">14</span></div>
+    <div class="cmd-grid">
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/maestro-composer</span></div><div class="d">用自然语言编排可复用的工作流模板。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/maestro-player</span></div><div class="d">播放工作流模板，支持检查点续跑。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/maestro-overlay</span></div><div class="d">从自然语言创建/编辑命令 overlay（非侵入式补丁）。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/maestro-amend</span></div><div class="d">生成 overlay 修补工作流命令的不足。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/maestro-guard</span></div><div class="d">管理编辑边界限制（哪些文件可改）。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/maestro-swarm-workflow</span></div><div class="d">并行工作流加速器——路由到固定 Workflow 脚本多 agent 并发。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/maestro-universal-workflow</span></div><div class="d">动态对抗式工作流生成器——扫库、匹配或生成、执行、沉淀。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/maestro-tools-register</span></div><div class="d">注册工具规格——抽取、生成、优化。</div></div>
+      <div class="ci"><div class="top"><span class="b sl">/</span><span class="nm">/maestro-tools-execute</span></div><div class="d">按类别或名称加载并执行工具规格。</div></div>
+      <div class="ci"><div class="top"><span class="b sk">※</span><span class="nm">prompt-generator</span></div><div class="d">生成/转换命令、技能、agent 角色定义文件。</div></div>
+      <div class="ci"><div class="top"><span class="b sk">※</span><span class="nm">skill-generator</span></div><div class="d">元技能——创建新的 Claude Code 技能（可配执行模式）。</div></div>
+      <div class="ci"><div class="top"><span class="b sk">※</span><span class="nm">skill-tuning / skill-iter-tune / skill-simplify</span></div><div class="d">技能诊断、迭代调优、简化（功能完整性校验）。</div></div>
+      <div class="ci"><div class="top"><span class="b sk">※</span><span class="nm">team-designer / workflow-skill-designer</span></div><div class="d">元技能——生成团队技能 / 编排式工作流技能。</div></div>
+      <div class="ci"><div class="top"><span class="b sk">※</span><span class="nm">codify-to-knowhow / delegation-check / insight-challenge / maestro-help</span></div><div class="d">知识固化 / 委托冲突检查 / 发现对抗审查 / 命令帮助系统。</div></div>
+    </div>
+
+    <div class="cat">👥 Team 协作（技能） <span class="n">24</span></div>
+    <div class="cmd-grid">
+      <div class="ci"><div class="top"><span class="b sk">※</span><span class="nm">team-planex</span></div><div class="d">计划+执行流水线（coordinator 编排）。</div></div>
+      <div class="ci"><div class="top"><span class="b sk">※</span><span class="nm">team-roadmap-dev</span></div><div class="d">路线图驱动开发：分阶段 plan→execute→verify 流水线。</div></div>
+      <div class="ci"><div class="top"><span class="b sk">※</span><span class="nm">team-lifecycle-v4</span></div><div class="d">全生命周期团队：plan/develop/test/review 一次协调完成。</div></div>
+      <div class="ci"><div class="top"><span class="b sk">※</span><span class="nm">team-coordinate / team-executor</span></div><div class="d">通用团队协调（动态角色生成）/ 轻量会话执行恢复。</div></div>
+      <div class="ci"><div class="top"><span class="b sk">※</span><span class="nm">team-frontend</span></div><div class="d">前端开发团队，端到端含设计智能。</div></div>
+      <div class="ci"><div class="top"><span class="b sk">※</span><span class="nm">team-frontend-debug</span></div><div class="d">前端调试团队，用 Chrome DevTools MCP 实时调试。</div></div>
+      <div class="ci"><div class="top"><span class="b sk">※</span><span class="nm">team-uidesign / team-ui-polish</span></div><div class="d">UI 设计（研究→token→审计→实现）/ UI 精修（Anti-AI-Slop）。</div></div>
+      <div class="ci"><div class="top"><span class="b sk">※</span><span class="nm">team-motion-design / team-interactive-craft</span></div><div class="d">动效设计（动画 token + GPU）/ 零依赖交互组件研发。</div></div>
+      <div class="ci"><div class="top"><span class="b sk">※</span><span class="nm">team-visual-a11y / team-ux-improve</span></div><div class="d">视觉无障碍（WCAG/OKLCH 对比）/ UX 交互问题发现与修复。</div></div>
+      <div class="ci"><div class="top"><span class="b sk">※</span><span class="nm">team-review / team-testing / team-quality-assurance</span></div><div class="d">代码审查 / 渐进式测试 / 全闭环 QA 团队。</div></div>
+      <div class="ci"><div class="top"><span class="b sk">※</span><span class="nm">team-arch-opt / team-perf-opt / team-tech-debt</span></div><div class="d">架构优化 / 性能优化 / 技术债识别与偿还团队。</div></div>
+      <div class="ci"><div class="top"><span class="b sk">※</span><span class="nm">team-issue / team-brainstorm / team-ultra-analyze</span></div><div class="d">Issue 解决 / 团队头脑风暴 / 超深度协作分析。</div></div>
+      <div class="ci"><div class="top"><span class="b sk">※</span><span class="nm">team-swarm / team-adversarial-swarm</span></div><div class="d">ACO 蜂群智能多 agent 探索 / 带对抗决策门的蜂群。</div></div>
+    </div>
+
+    <div class="cat">🎓 Scholar 学术（技能） <span class="n">10</span></div>
+    <div class="cmd-grid">
+      <div class="ci"><div class="top"><span class="b sk">※</span><span class="nm">scholar-writing / scholar-ideation</span></div><div class="d">端到端论文写作 / 从文献检索到研究规划的选题。</div></div>
+      <div class="ci"><div class="top"><span class="b sk">※</span><span class="nm">scholar-review / scholar-rebuttal-pro</span></div><div class="d">投稿前自审与 rebuttal / CLI 协作增强的审稿回应。</div></div>
+      <div class="ci"><div class="top"><span class="b sk">※</span><span class="nm">scholar-experiment / scholar-citation-verify</span></div><div class="d">ML/AI 实验结果分析 / 四层引用核验（LaTeX/BibTeX）。</div></div>
+      <div class="ci"><div class="top"><span class="b sk">※</span><span class="nm">scholar-anti-ai-writing / scholar-latex-organizer</span></div><div class="d">去除 AI 写作痕迹 / 整理会议 LaTeX 模板为 Overleaf 结构。</div></div>
+      <div class="ci"><div class="top"><span class="b sk">※</span><span class="nm">scholar-thesis-docx / scholar-publish</span></div><div class="d">学位论文 Word 排版 / 录用后会议准备（slides/poster）。</div></div>
+    </div>
+
+    <div class="cat">🖥️ 终端 CLI（maestro xxx） <span class="n">主要 16</span></div>
+    <div class="cmd-grid">
+      <div class="ci"><div class="top"><span class="b cl">$</span><span class="nm">maestro search</span></div><div class="d">跨 spec/knowhow/issue/code 的统一知识检索。<span class="inline">--code --type --category</span>。</div></div>
+      <div class="ci"><div class="top"><span class="b cl">$</span><span class="nm">maestro kg</span></div><div class="d">知识图谱：sync / query / context / callers / callees / impact。</div></div>
+      <div class="ci"><div class="top"><span class="b cl">$</span><span class="nm">maestro spec</span></div><div class="d">规格管理：add / load / list / search / status / conflict。</div></div>
+      <div class="ci"><div class="top"><span class="b cl">$</span><span class="nm">maestro delegate</span></div><div class="d">委派任务给 CLI 工具，后台异步执行 + 消息注入。</div></div>
+      <div class="ci"><div class="top"><span class="b cl">$</span><span class="nm">maestro explore</span></div><div class="d">轻量并行代码探索，直连 OpenAI 兼容端点（见案例/经验）。</div></div>
+      <div class="ci"><div class="top"><span class="b cl">$</span><span class="nm">maestro search-daemon</span></div><div class="d">常驻搜索守护进程（热缓存 ONNX 模型）：start/stop/status。</div></div>
+      <div class="ci"><div class="top"><span class="b cl">$</span><span class="nm">maestro knowhow</span></div><div class="d">创建、列出、搜索 knowhow 条目。</div></div>
+      <div class="ci"><div class="top"><span class="b cl">$</span><span class="nm">maestro config</span></div><div class="d">统一配置中心：Skills / Delegate / Hooks / Overlay / Specs / Install。</div></div>
+      <div class="ci"><div class="top"><span class="b cl">$</span><span class="nm">maestro install / uninstall</span></div><div class="d">交互式安装/移除资产（命令、hooks、MCP、agents）。</div></div>
+      <div class="ci"><div class="top"><span class="b cl">$</span><span class="nm">maestro view / stop</span></div><div class="d">启动/停止看板 dashboard 服务。</div></div>
+      <div class="ci"><div class="top"><span class="b cl">$</span><span class="nm">maestro update</span></div><div class="d">检查并安装最新版；<span class="inline">--notices</span> 应用版本化通知。</div></div>
+      <div class="ci"><div class="top"><span class="b cl">$</span><span class="nm">maestro workspace</span></div><div class="d">跨工作区知识共享：link / unlink / list / status。</div></div>
+      <div class="ci"><div class="top"><span class="b cl">$</span><span class="nm">maestro coordinate</span></div><div class="d">基于图的工作流协调器（链式编排底座）。</div></div>
+      <div class="ci"><div class="top"><span class="b cl">$</span><span class="nm">maestro ralph</span></div><div class="d">Ralph 步骤加载器 / status.json 驱动（CLI 侧）。</div></div>
+      <div class="ci"><div class="top"><span class="b cl">$</span><span class="nm">maestro hooks / overlay</span></div><div class="d">管理 Claude Code hooks / 命令 overlay 补丁。</div></div>
+      <div class="ci"><div class="top"><span class="b cl">$</span><span class="nm">maestro domain / wiki / embedding</span></div><div class="d">领域术语表 / wiki 查询 / 嵌入模型状态与重建。</div></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ TAB: 工作流 ============ -->
+<div class="tabpanel" id="tab-workflows">
+  <section>
+    <div class="section-title">工作流路径 · 按场景照敲</div>
+    <p class="lead" style="margin-bottom:8px;">先定位场景，再照命令块<b>逐行照敲</b>。带 <span class="inline">↻</span> 的是「对每个阶段循环」。拿不准就 <span class="inline">/maestro "意图"</span> 自动选路。</p>
+    <div class="grid cols-3">
+      <div class="card">
+        <h3>Path A · 全新大项目</h3>
+        <div class="cmd"><span class="s">/maestro-brainstorm</span> "想法"
+<span class="s">/maestro-blueprint</span>      <span class="c"># 可选</span>
+<span class="s">/maestro-init</span>
+<span class="s">/maestro-analyze</span> "主题"
+<span class="s">/maestro-roadmap</span>
+<span class="c"># ↻ 每个阶段 N：</span>
+<span class="s">/maestro-analyze</span> 1
+<span class="s">/maestro-plan</span> 1
+<span class="s">/maestro-execute</span></div>
+        <p class="howto"><b>何时</b>：从零起步、需求大而模糊。execute 后 Ralph 自动 verify，再进下一阶段。</p>
+      </div>
+      <div class="card">
+        <h3>Path B · 旧项目大功能</h3>
+        <div class="cmd"><span class="s">/maestro-analyze</span> "功能X"
+<span class="s">/maestro-roadmap</span>
+<span class="c"># ↻ 每个阶段 N：</span>
+<span class="s">/maestro-analyze</span> 1
+<span class="s">/maestro-plan</span> 1
+<span class="s">/maestro-execute</span></div>
+        <p class="howto"><b>何时</b>：已有项目加大功能。跳过 init，先 analyze 摸清代码。</p>
+      </div>
+      <div class="card">
+        <h3>Path C · 中等功能</h3>
+        <div class="cmd"><span class="s">/maestro-analyze</span> "功能X"
+<span class="s">/maestro-plan</span>
+<span class="s">/maestro-execute</span>
+<span class="s">/quality-test</span>   <span class="c"># 验收</span></div>
+        <p class="howto"><b>何时</b>：单功能、范围清晰、无需分阶段。</p>
+      </div>
+      <div class="card">
+        <h3>Path D · 小改动</h3>
+        <div class="cmd"><span class="s">/maestro-plan</span> "修复描述"
+<span class="s">/maestro-execute</span></div>
+        <p class="howto"><b>何时</b>：bug 修复或小调整。或直接 <span class="inline">/maestro-quick "修复"</span> 一步到位。</p>
+      </div>
+      <div class="card">
+        <h3>Path E · 纯规格文档</h3>
+        <div class="cmd"><span class="s">/maestro-blueprint</span> "项目想法"</div>
+        <p class="howto"><b>何时</b>：只要 PRD/架构/Epics 文档，暂不写代码。</p>
+      </div>
+      <div class="card">
+        <h3>Path F · 纯探索</h3>
+        <div class="cmd"><span class="s">/maestro-brainstorm</span> "idea"</div>
+        <p class="howto"><b>何时</b>：方向未定，多角度发散供决策。</p>
+      </div>
+      <div class="card orange">
+        <h3>⚡ 全自动 / 不确定</h3>
+        <div class="cmd"><span class="s">/maestro</span> "任务描述"
+<span class="s">/maestro-ralph</span> -y "任务"</div>
+        <p class="howto"><b>何时</b>：信任自动编排。<span class="inline">/maestro</span> 按状态选链，<span class="inline">-y</span> 跳过确认。</p>
+      </div>
+      <div class="card magenta">
+        <h3>🔁 Issue 闭环</h3>
+        <div class="cmd"><span class="s">/manage-issue-discover</span>
+<span class="s">/manage-issue</span> create
+<span class="s">/maestro-analyze</span> --gaps
+<span class="s">/maestro-plan</span> --gaps
+<span class="s">/maestro-execute</span>
+<span class="s">/manage-issue</span> close</div>
+        <p class="howto"><b>何时</b>：发现→修复→关闭完整闭环。</p>
+      </div>
+      <div class="card green">
+        <h3>👥 团队流水线</h3>
+        <div class="cmd"><span class="s">/team-planex</span>        <span class="c"># 计划+执行</span>
+<span class="s">/team-roadmap-dev</span>    <span class="c"># 路线图驱动</span>
+<span class="s">/team-frontend</span>      <span class="c"># 前端</span></div>
+        <p class="howto"><b>何时</b>：要多角色 agent 协作并行推进。</p>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="section-title">质量档（Ralph 自动套用）</div>
+    <table>
+      <thead><tr><th>档位</th><th>管线</th><th>适用</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill amber">quick</span></td><td>verify → CLI-review</td><td>原型 / 快速修复</td></tr>
+        <tr><td><span class="pill amber">standard</span></td><td>verify → review → test</td><td>默认，平衡</td></tr>
+        <tr><td><span class="pill amber">full</span></td><td>verify → business-test → review → test-gen → test</td><td>生产 / 安全关键</td></tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+
+<!-- ============ TAB: 案例 ============ -->
+<div class="tabpanel" id="tab-examples">
+  <section>
+    <div class="section-title">端到端案例 · 照着走一遍</div>
+    <p class="lead" style="margin-bottom:18px;">每个案例是一段真实命令序列 + 每步在干嘛，复制下来就能跑。</p>
+
+    <div class="card" style="margin-bottom:18px;">
+      <h3>案例 1 · 给现有 API 加 OAuth2 鉴权（中等功能）</h3>
+      <div class="cmd"><span class="c"># ① 先检索已有知识，别重复造轮子（终端）</span>
+maestro search "auth middleware"
+maestro search "OAuth" --type knowhow
+<span class="c"># ② 分析现有认证模块（Claude Code）</span>
+<span class="s">/maestro-analyze</span> "给 REST API 加 OAuth2 + 刷新令牌"
+<span class="c"># ③ 生成计划 → 执行</span>
+<span class="s">/maestro-plan</span>
+<span class="s">/maestro-execute</span>
+<span class="c"># ④ 验收 + 安全审计</span>
+<span class="s">/quality-test</span>
+<span class="s">/security-audit</span>
+<span class="c"># ⑤ 把这次的决策固化成 spec（终端）</span>
+maestro spec add arch "OAuth2 接入方案" "用 xxx 中间件，刷新令牌存 Redis" --keywords oauth,auth</div>
+      <p class="howto"><b>要点</b>：动手前先 search；execute 后 Ralph 自动 verify，再手动 quality-test + security-audit 兜底；最后把经验写回 spec，下次自动注入。</p>
+    </div>
+
+    <div class="card magenta" style="margin-bottom:18px;">
+      <h3>案例 2 · 从 0 做一个新项目（全新大项目）</h3>
+      <div class="cmd"><span class="s">/maestro-brainstorm</span> "做一个团队待办协作工具"
+<span class="s">/maestro-blueprint</span> "团队待办协作工具"   <span class="c"># 出 PRD/架构</span>
+<span class="s">/maestro-init</span>
+<span class="s">/maestro-analyze</span> "MVP 范围"
+<span class="s">/maestro-roadmap</span>                       <span class="c"># 拆成 3 个里程碑</span>
+<span class="c"># ↻ 对里程碑 1 的每个阶段：</span>
+<span class="s">/maestro-analyze</span> 1
+<span class="s">/maestro-plan</span> 1
+<span class="s">/maestro-execute</span>
+<span class="c"># 一个里程碑收口：</span>
+<span class="s">/maestro-milestone-audit</span>
+<span class="s">/maestro-milestone-complete</span></div>
+      <p class="howto"><b>要点</b>：brainstorm/blueprint 收敛方向 → roadmap 拆里程碑 → 逐阶段闭环 → milestone-audit 查集成缺口后 complete 进下一个。</p>
+    </div>
+
+    <div class="card blue" style="margin-bottom:18px;">
+      <h3>案例 3 · 线上 bug 定位与修复（调试）</h3>
+      <div class="cmd"><span class="c"># 快速定位：轻量探索（终端，直连小模型）</span>
+maestro explore "登录后 token 刷新在哪实现的"
+<span class="c"># 系统化根因 → 修复 → 泛化（长循环，跑到根因消除）</span>
+<span class="s">/odyssey-debug</span> "刷新令牌偶发 401"
+<span class="c"># 或单轮调试：</span>
+<span class="s">/quality-debug</span> "刷新令牌偶发 401"</div>
+      <p class="howto"><b>要点</b>：先用 <span class="inline">maestro explore</span> 秒级定位代码位置（带具体关键词命中率高），再用 odyssey-debug 走「考古→诊断→修复→确认→泛化」闭环。</p>
+    </div>
+
+    <div class="card green">
+      <h3>案例 4 · 多 CLI 并行交叉验证一个方案</h3>
+      <div class="cmd"><span class="c"># 后台委派 codex 分析，立即返回</span>
+maestro delegate "评估用 WebSocket vs SSE 做实时推送" --to codex --role analyze
+<span class="c"># 同时让多 CLI 交叉验证（Claude Code）</span>
+<span class="s">/maestro-collab</span> "实时推送选型：WebSocket / SSE / 轮询"
+<span class="c"># 查委派结果</span>
+maestro delegate status &lt;exec-id&gt;</div>
+      <p class="howto"><b>要点</b>：delegate 后台异步、不阻塞；collab 多视角交叉验证，适合架构选型这类需要多个独立判断的决策。</p>
+    </div>
+  </section>
+</div>
+
+<!-- ============ TAB: 经验 ============ -->
+<div class="tabpanel" id="tab-tips">
+  <section>
+    <div class="section-title">最佳实践 · 少踩坑</div>
+
+    <div class="note red"><b>① Gate 规则（最重要）：</b>任何编码/修改/调试任务，<b>先 <span class="inline">maestro search</span> 再动手</b>。用 1-3 个核心关键词，多次定向搜索胜过一次大查询。</div>
+
+    <div class="grid cols-2">
+      <div class="card">
+        <h3>检索技巧</h3>
+        <div class="cmd">maestro search "topology layout"        <span class="c"># 概念</span>
+maestro search "DetailedSVG" --code     <span class="c"># 符号</span>
+maestro kg callers &lt;fn&gt;                 <span class="c"># 谁调它</span></div>
+        <p>❌ 别把 5 个词塞一句；✅ 概念和符号分开搜。先 <span class="inline">maestro kg sync</span> 建索引，<span class="inline">maestro search-daemon start</span> 提速。</p>
+      </div>
+      <div class="card">
+        <h3>两类入口别混</h3>
+        <p><span class="inline">/maestro-*</span> 在 Claude Code 对话框；<span class="inline">maestro *</span> 在终端。工作流编排走 slash，基础设施（检索/委派/看板）走 CLI。</p>
+        <p><b>没有 <span class="inline">/maestro-verify</span></b>——verify 是 Ralph 自动步骤，手动验收用 <span class="inline">/quality-test</span>。</p>
+      </div>
+      <div class="card">
+        <h3>委派 delegate</h3>
+        <p>默认 <span class="inline">--mode analysis</span>（只读）；要改文件才 <span class="inline">--mode write</span>。后台异步，用 <span class="inline">maestro delegate status</span> 查。角色有回退链，前一个不可用自动切下一个。</p>
+      </div>
+      <div class="card">
+        <h3>explore 探索</h3>
+        <p>grep-first 快速搜索，<b>带具体关键词/符号名命中率高</b>，问太泛会答歪。适合代码定位，开放式架构分析仍交给 delegate / collab。</p>
+      </div>
+      <div class="card">
+        <h3>知识沉淀闭环</h3>
+        <p>做完一个任务，把决策写回：<span class="inline">maestro spec add &lt;cat&gt; ...</span> 或 <span class="inline">/manage-knowhow-capture</span>。下次相关任务会自动注入，越用越聪明。</p>
+        <p>类别路由：决策→arch，模式→coding，坑→debug/learning，规则→review，测试→test。</p>
+      </div>
+      <div class="card">
+        <h3>拿不准就交给引擎</h3>
+        <p>不知道走哪条路：<span class="inline">/maestro "意图"</span> 自动选链；要闭环自纠错：<span class="inline">/maestro-ralph</span>；要跑到验收为止：<span class="inline">/odyssey-planex</span>。</p>
+      </div>
+      <div class="card">
+        <h3>质量档怎么选</h3>
+        <p>原型/小修用 <span class="pill amber">quick</span>；日常 <span class="pill amber">standard</span>；生产/安全关键 <span class="pill amber">full</span>。Ralph 会按任务自动套，也可显式指定。</p>
+      </div>
+      <div class="card">
+        <h3>别用压制手段掩盖问题</h3>
+        <p>skip / @ts-ignore / 空 catch / as any / 超长 timeout 都是「藏 bug」不是「修 bug」。遇到根因走 <span class="inline">/quality-debug</span> 或 <span class="inline">/odyssey-debug</span>。</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ TAB: 进阶 ============ -->
+<div class="tabpanel" id="tab-advanced">
+  <section>
+    <div class="section-title">该用哪个？· 30 秒决策</div>
+    <p class="lead" style="margin-bottom:16px;">130+ 命令别慌，先按场景对号入座。</p>
+    <table>
+      <thead><tr><th>你的场景</th><th>用这个</th><th>为什么</th></tr></thead>
+      <tbody>
+        <tr><td>完全不确定走哪条</td><td><span class="inline">/maestro "意图"</span></td><td>按项目状态自动匹配 40+ 命令链</td></tr>
+        <tr><td>想无人值守跑完整闭环</td><td><span class="inline">/maestro-ralph -y</span></td><td>自适应引擎，决策点自动 debug→fix</td></tr>
+        <tr><td>一行说清的小修复</td><td><span class="inline">/maestro-quick</span></td><td>跳过可选 agent，一步到位</td></tr>
+        <tr><td>范围清晰的标准功能</td><td>analyze → plan → execute</td><td>手动可控的闭环三件套</td></tr>
+        <tr><td>要反复迭代到验收达标</td><td><span class="inline">/odyssey-planex</span></td><td>plan→execute→严格 verify→fix 长循环</td></tr>
+        <tr><td>顽固 / 偶发 bug</td><td><span class="inline">/odyssey-debug</span></td><td>考古→诊断→修复→泛化，不放过根因</td></tr>
+        <tr><td>大功能要多角色并行</td><td><span class="inline">/team-planex</span> 等</td><td>coordinator 编排 worker 流水线</td></tr>
+        <tr><td>只想查代码在哪</td><td><span class="inline">maestro explore</span></td><td>秒级 grep-first 定位（终端）</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <div class="section-title">后台机制 · 它在你看不见处做了什么</div>
+    <div class="grid cols-2">
+      <div class="card"><h3>🪝 Hooks 钩子</h3>
+        <p><b>注入类</b>：每次提问 / 子代理调用前，自动把相关 spec / 知识图谱 / 技能上下文注入，让 AI 带着项目知识干活。</p>
+        <p><b>守卫类</b>：<span class="inline">preflight-guard</span> / <span class="inline">spec-validator</span> 在写文件、跑命令前校验，命中受保护文件或规格冲突才拦，平时放行。</p>
+        <div class="cmd">maestro hooks list            <span class="c"># 看开关状态</span>
+maestro hooks toggle &lt;name&gt; off  <span class="c"># 关某个注入</span>
+maestro hooks analytics       <span class="c"># 调用统计</span></div>
+      </div>
+      <div class="card"><h3>🤖 Agents 子代理</h3>
+        <p>maestro 装了 <b>45+ 个专用 subagent</b>（规划 / 执行 / 审查 / 探索 / 测试 / 调试…），由命令和团队技能<b>自动调度</b>，一般不用手动调。</p>
+        <p>团队技能（<span class="inline">team-*</span>）的模式：一个 <b>coordinator</b> 编排，多个 <b>worker</b> 按角色并行干活，跨检查点有 supervisor 观测质量。</p>
+        <p style="margin-top:8px">关系：<b>命令</b> 决定做什么 → <b>agent</b> 实际执行 → <b>hooks</b> 在两侧注入知识 / 守卫边界。</p>
+      </div>
+    </div>
+    <div class="note">想深入排查注入 / 拦截行为：看 <span class="inline">~/.claude/settings.json</span> 的 hooks 段，或 <span class="inline">maestro hooks config</span>。</div>
+  </section>
+
+  <section>
+    <div class="section-title">术语表 · 看到不懂就查这里</div>
+    <table>
+      <tbody>
+        <tr><td><span class="inline">Ralph</span></td><td>11 态自适应生命周期引擎，只「决策」拼命令链，不亲自执行</td></tr>
+        <tr><td><span class="inline">Odyssey</span></td><td>长跑自纠错循环，跑到验收标准达成为止</td></tr>
+        <tr><td><span class="inline">ANL-xxx</span></td><td>analyze 产出的分析报告 ID</td></tr>
+        <tr><td><span class="inline">PLAN-xxx</span></td><td>plan 产出的执行计划 ID</td></tr>
+        <tr><td><span class="inline">spec</span></td><td>项目规格：决策 / 模式 / 规则，会被自动注入给 AI</td></tr>
+        <tr><td><span class="inline">knowhow</span></td><td>可复用知识：模板 / 配方 / 技巧</td></tr>
+        <tr><td><span class="inline">kg</span></td><td>知识图谱（MaestroGraph）：代码符号 + 调用关系</td></tr>
+        <tr><td><span class="inline">delegate</span></td><td>把任务委派给别的 CLI（codex / gemini…），后台异步</td></tr>
+        <tr><td><span class="inline">explore</span></td><td>轻量代码搜索 agent，直连 OpenAI 兼容端点</td></tr>
+        <tr><td><span class="inline">milestone</span></td><td>里程碑：roadmap 拆出的大阶段，可 fork 并行 / audit 审计 / complete 归档</td></tr>
+        <tr><td><span class="inline">quality 档</span></td><td>quick / standard / full 三种验证强度</td></tr>
+        <tr><td><span class="inline">.workflow/</span></td><td>项目状态、知识库、会话记录的存放目录</td></tr>
+        <tr><td><span class="inline">overlay</span></td><td>对命令的非侵入式补丁，不改原命令</td></tr>
+        <tr><td><span class="inline">MCP</span></td><td>Model Context Protocol；maestro 也可作为 MCP server</td></tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+
+<!-- ============ TAB: 配置 · FAQ ============ -->
+<div class="tabpanel" id="tab-config">
+  <section>
+    <div class="section-title">配置文件参考</div>
+    <div class="grid cols-2">
+      <div class="card">
+        <h3>全局配置</h3>
+        <table>
+          <tbody>
+          <tr><td><span class="inline">~/.maestro/cli-tools.json</span></td><td>CLI 工具配置（启用哪些、默认模型）</td></tr>
+          <tr><td><span class="inline">~/.maestro/api-explore.json</span></td><td>explore 端点配置（OpenAI 兼容）</td></tr>
+          <tr><td><span class="inline">~/.claude/CLAUDE.md</span></td><td>全局指令 / 工作准则</td></tr>
+          <tr><td><span class="inline">~/.claude/settings.json</span></td><td>Claude Code 设置（hooks / 权限）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3>项目配置（.workflow/）</h3>
+        <table>
+          <tbody>
+          <tr><td><span class="inline">.workflow/specs/</span></td><td>项目规格</td></tr>
+          <tr><td><span class="inline">.workflow/kg/</span></td><td>知识图谱</td></tr>
+          <tr><td><span class="inline">.workflow/knowhow/</span></td><td>knowhow 条目</td></tr>
+          <tr><td><span class="inline">.workflow/explore/</span></td><td>explore 会话记录</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="section-title">常见问题</div>
+    <div class="grid cols-3">
+      <div class="card">
+        <h3>/maestro-* 找不到</h3>
+        <div class="cmd">npm install -g maestro-flow
+maestro install
+<span class="c"># 然后重启 Claude Code</span></div>
+      </div>
+      <div class="card">
+        <h3>搜索无结果</h3>
+        <p>先建索引：</p>
+        <div class="cmd">maestro kg sync</div>
+      </div>
+      <div class="card">
+        <h3>委派失败</h3>
+        <div class="cmd">cat ~/.maestro/cli-tools.json
+maestro config</div>
+      </div>
+    </div>
+    <div class="note">想要 AI 帮你选命令？直接在 Claude Code 里 <span class="inline">/maestro "你想做的事"</span>，或终端 <span class="inline">maestro --help</span> 看全部 CLI 子命令。</div>
+  </section>
+</div>
+
+</div><!-- /wrap -->
+
+<footer>
+  Maestro Flow · 终端工作流手册 · 让 AI 开发有章可循<br>
+  对应版本 <b>v0.5.37</b> · 64 命令 / 45 技能 / 30+ CLI 子命令<br>
+  开源地址：<a href="https://github.com/catlog22/maestro-flow" target="_blank" rel="noopener">github.com/catlog22/maestro-flow</a>
+</footer>
+
+<script>
+(function(){
+  /* theme */
+  var root=document.documentElement, saved=null;
+  try{ saved=localStorage.getItem('maestro-theme'); }catch(e){}
+  root.setAttribute('data-theme', saved==='dark'?'dark':'light');
+  var icon=document.getElementById('themeIcon');
+  function upd(){ icon.textContent = root.getAttribute('data-theme')==='dark'?'☀️':'🌙'; }
+  upd();
+  document.getElementById('themeToggle').addEventListener('click',function(){
+    var n=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    root.setAttribute('data-theme',n); try{localStorage.setItem('maestro-theme',n)}catch(e){} upd();
+  });
+  /* palette picker */
+  var PALS=['rose','teal','brass','aurora'], savedPal=null;
+  try{ savedPal=localStorage.getItem('maestro-palette'); }catch(e){}
+  root.setAttribute('data-palette', PALS.indexOf(savedPal)>=0?savedPal:'rose');
+  var ppMenu=document.getElementById('ppMenu'), ppTrigger=document.getElementById('ppTrigger');
+  function markPal(){ document.querySelectorAll('.pp-item').forEach(function(it){ it.classList.toggle('on', it.getAttribute('data-pal')===root.getAttribute('data-palette')); }); }
+  markPal();
+  ppTrigger.addEventListener('click', function(e){ e.stopPropagation(); ppMenu.classList.toggle('open'); });
+  document.querySelectorAll('.pp-item').forEach(function(it){
+    it.addEventListener('click', function(){
+      var p=this.getAttribute('data-pal');
+      root.setAttribute('data-palette',p);
+      try{ localStorage.setItem('maestro-palette',p); }catch(e){}
+      markPal(); ppMenu.classList.remove('open');
+    });
+  });
+  document.addEventListener('click', function(e){ if(!e.target.closest('.palette-picker')) ppMenu.classList.remove('open'); });
+  /* tabs */
+  var btns=document.querySelectorAll('.tabbtn'), panels=document.querySelectorAll('.tabpanel');
+  function show(id){
+    var found=false;
+    panels.forEach(function(p){ var on=p.id==='tab-'+id; p.classList.toggle('active',on); if(on)found=true; });
+    if(!found){ id='overview'; document.getElementById('tab-overview').classList.add('active'); }
+    btns.forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-tab')===id); });
+    window.scrollTo(0,0);
+  }
+  btns.forEach(function(b){ b.addEventListener('click',function(){
+    var id=this.getAttribute('data-tab'); show(id);
+    try{ history.replaceState(null,'','#'+id); }catch(e){ location.hash=id; }
+  }); });
+  var init=(location.hash||'#overview').replace('#','');
+  show(init);
+
+  /* command filter: text + type + category */
+  var fi=document.getElementById('cmdFilter');
+  if(fi){
+    var cntEl=document.getElementById('cmdCount'), noRes=document.getElementById('cmdNoResult');
+    var typeF='all', catF='all', blocks=[];
+    document.querySelectorAll('#tab-commands .cat').forEach(function(cat,idx){
+      var grid=cat.nextElementSibling;
+      if(grid && grid.classList.contains('cmd-grid')){
+        var items=[].slice.call(grid.querySelectorAll('.ci')).map(function(it){
+          var b=it.querySelector('.b'), t='sl';
+          if(b){ if(b.classList.contains('cl'))t='cl'; else if(b.classList.contains('sk'))t='sk'; }
+          return {el:it,type:t};
+        });
+        blocks.push({cat:cat,grid:grid,items:items,idx:idx,label:cat.firstChild.textContent.trim()});
+      }
+    });
+    var pills=document.getElementById('catPills');
+    function mkPill(label,val,on){ var b=document.createElement('button'); b.className='catpill'+(on?' on':''); b.textContent=label; b.setAttribute('data-cat',val); return b; }
+    pills.appendChild(mkPill('全部','all',true));
+    blocks.forEach(function(b){ pills.appendChild(mkPill(b.label,String(b.idx),false)); });
+    function apply(){
+      var q=fi.value.trim().toLowerCase(), shown=0;
+      blocks.forEach(function(b){
+        var catOk = catF==='all' || catF===String(b.idx), vis=0;
+        b.items.forEach(function(it){
+          var m = catOk && (typeF==='all'||it.type===typeF) && (!q || it.el.textContent.toLowerCase().indexOf(q)>=0);
+          it.el.classList.toggle('hide',!m); if(m)vis++;
+        });
+        b.cat.classList.toggle('hide',vis===0);
+        b.grid.classList.toggle('hide',vis===0);
+        shown+=vis;
+      });
+      var active = q || typeF!=='all' || catF!=='all';
+      cntEl.textContent = active ? (shown+' 项') : '';
+      noRes.classList.toggle('show', active && shown===0);
+    }
+    fi.addEventListener('input',apply);
+    document.querySelectorAll('.typechips .chip').forEach(function(c){
+      c.addEventListener('click',function(){
+        typeF=this.getAttribute('data-type');
+        document.querySelectorAll('.typechips .chip').forEach(function(x){x.classList.toggle('on',x===c);});
+        apply();
+      });
+    });
+    pills.addEventListener('click',function(e){
+      var p=e.target.closest('.catpill'); if(!p)return;
+      catF=p.getAttribute('data-cat');
+      [].slice.call(pills.children).forEach(function(x){x.classList.toggle('on',x===p);});
+      apply();
+    });
+  }
+
+  /* scroll reveal (staggered fade-up), reduced-motion safe */
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var els=[].slice.call(document.querySelectorAll('.card, .stat'));
+    els.forEach(function(el){
+      var sibs=[].slice.call(el.parentElement.children).filter(function(c){return c.classList.contains('card')||c.classList.contains('stat');});
+      el.classList.add('reveal');
+      el.style.transitionDelay=Math.min(sibs.indexOf(el)*45,240)+'ms';
+    });
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){ io.observe(el); });
+  }
+
+  /* ---- copy / expand / hero glow ---- */
+  function fallbackCopy(t){ try{var ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0;left:-9999px';document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);}catch(e){} }
+  function copyText(t,btn,doneLabel){
+    var fin=function(){var o=btn.textContent;btn.classList.add('done');btn.textContent=doneLabel;setTimeout(function(){btn.classList.remove('done');btn.textContent=o;},1400);};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(fin,function(){fallbackCopy(t);fin();});}
+    else{fallbackCopy(t);fin();}
+  }
+  [].slice.call(document.querySelectorAll('.cmd')).forEach(function(cm){
+    var txt=cm.textContent.replace(/\s+$/,'');
+    var b=document.createElement('button'); b.type='button'; b.className='copy-btn'; b.textContent='⧉ 复制';
+    b.addEventListener('click',function(ev){ev.stopPropagation();copyText(txt,b,'✓ 已复制');});
+    cm.appendChild(b);
+  });
+  [].slice.call(document.querySelectorAll('#tab-commands .ci')).forEach(function(ci){
+    var nmEl=ci.querySelector('.nm'); if(!nmEl)return;
+    var invoke=nmEl.textContent.trim().split(' / ')[0].trim();
+    var top=ci.querySelector('.top')||ci;
+    var b=document.createElement('button'); b.type='button'; b.className='ci-copy'; b.textContent='⧉ 复制';
+    b.addEventListener('click',function(e){ e.stopPropagation(); copyText(invoke,b,'✓ 已复制'); });
+    top.appendChild(b);
+  });
+  var hero=document.querySelector('#tab-overview .hero');
+  if(hero && matchMedia('(pointer:fine)').matches){
+    var glow=document.createElement('div'); glow.className='hero-glow'; hero.insertBefore(glow,hero.firstChild);
+    hero.addEventListener('mousemove',function(e){ var r=hero.getBoundingClientRect(); glow.style.setProperty('--mx',(e.clientX-r.left)+'px'); glow.style.setProperty('--my',(e.clientY-r.top)+'px'); });
+  }
+})();
+</script>
+
+</body>
+</html>
